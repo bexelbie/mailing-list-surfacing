@@ -1,0 +1,70 @@
+# === Project data ===
+# Keep only config files in the repo; ignore all other downloaded data and logs
+/data/*
+!/data/_configs
+/data/_configs/*
+!/data/_configs/adversarial_terms.yaml
+!/data/_configs/governance_terms.yaml
+!/data/_configs/lists_config.yaml
+!/data/_configs/model_capabilities.yaml
+!/data/_configs/ms_relevance_terms.yaml
+!/data/_configs/phase5_config.yaml
+
+# === Python artifacts ===
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env/
+
+# Packaging
+dist/
+build/
+*.egg-info/
+
+# Test / coverage
+.pytest_cache/
+.mypy_cache/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+coverage.xml
+*.cover
+
+# === OS / editor files ===
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.VolumeIcon.icns
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+Icon?
+
+# Swap / temp files
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+*.orig
+*.old
+*.log
+*.lock
+*.nfs*
+
+# === Databases / misc ===
+*.sqlite3

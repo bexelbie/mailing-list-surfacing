@@ -1,0 +1,16 @@
+requests
+PyYAML
+beautifulsoup4
+spacy>=3.7.0
+openai
+sqlite-utils
+
+# Development tools (optional - install all with: pip install -r requirements.txt)
+flake8
+black
+pytest
+
+# Optional: after installing spacy, download the small/medium model if you need NLP entity extraction
+# python -m spacy download en_core_web_md
+# Note: Phase 3 will warn and continue if the spaCy model is not installed. To enable full entity extraction,
+# run the model download command above (recommended: en_core_web_md).

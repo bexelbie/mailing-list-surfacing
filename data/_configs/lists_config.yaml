@@ -1,0 +1,31 @@
+# Debian Mailing List Downloader Configuration
+#
+# Lists to download. Uncomment to enable. Place active lists at the top.
+# The data_dir is where downloaded HTML will be stored. Default is ../debian-list-data/
+#
+# To add new lists, use the format shown below. See https://lists.debian.org/completeindex.html for all options.
+
+# Active lists (uncommented)
+lists:
+  - name: debian-devel
+    enabled: true
+    url: https://lists.debian.org/debian-devel
+
+# Inactive lists (commented out)
+#  - name: debian-announce
+#    enabled: false
+#    url: https://lists.debian.org/debian-announce
+#  - name: debian-project
+#    enabled: false
+#    url: https://lists.debian.org/debian-project
+#  - name: debian-user
+#    enabled: false
+#    url: https://lists.debian.org/debian-user
+#  - name: debian-release
+#    enabled: false
+#    url: https://lists.debian.org/debian-release
+#  ... (add more lists as needed)
+
+data_dir: data/
+# Optional: limit downloads per second (float). Default is 1.0 (one download per second).
+#downloads_per_second: 1.0

@@ -1,0 +1,55 @@
+# Microsoft Relevance Terms Configuration
+# Used by Phase 4 for detecting Microsoft/Azure-related threads
+
+explicit_terms:
+  # Microsoft products and services
+  - azure
+  - microsoft
+  - powershell
+  - dotnet
+  - "c#"
+  - csharp
+  - teams
+  - outlook
+  - exchange
+  - hyper-v
+  - linq
+  - msbuild
+  - nuget
+  - visual-studio
+  - vscode
+  - typescript
+  - ".net"
+  - "ms-"
+  - office365
+  - sharepoint
+  - onedrive
+  - xbox
+
+infrastructure_terms:
+  # Infrastructure technologies relevant to Microsoft/Azure
+  - systemd
+  - cgroup
+  - cgroups
+  - container
+  - docker
+  - kubernetes
+  - k8s
+  - wsl
+  - wsl2
+  - cloud-init
+  - containerd
+  - podman
+  - runc
+  - wayland
+  - pipewire
+  - flatpak
+  - snap
+  - appimage
+  - uefi
+  - secureboot
+  - tpm
+  - virtualization
+  - hypervisor
+  - kvm
+  - qemu

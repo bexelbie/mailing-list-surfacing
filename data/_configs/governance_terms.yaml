@@ -1,0 +1,52 @@
+# Governance Terms Configuration
+# Used by Phase 4 for detecting governance/policy-related threads
+
+terms:
+  # Core governance concepts
+  - policy
+  - election
+  - vote
+  - voting
+  - process
+  - constitution
+  - delegation
+  - steering
+  - committee
+  - consensus
+  - governance
+  - proposal
+  - ratification
+  - resolution
+
+  # Debian-specific governance
+  - dpl
+  - "debian project leader"
+  - "technical committee"
+  - "project secretary"
+  - "debian developer"
+  - "debian maintainer"
+  - "new member"
+  - "application manager"
+  - keyring
+  - "key signing"
+  - "social contract"
+  - "debian free software guidelines"
+  - dfsg
+  - "general resolution"
+  - "constitutional amendment"
+  - "developer referendum"
+  - "project policy"
+  
+  # Process-related terms
+  - procedure
+  - guidelines
+  - standards
+  - policy-change
+  - decision-making
+  - "call for votes"
+  - "call for discussion"
+  - "request for comments"
+  - rfc
+  - "debian policy"
+  - "package policy"
+  - "technical policy"

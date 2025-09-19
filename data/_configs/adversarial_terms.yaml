@@ -1,0 +1,77 @@
+# Adversarial Terms Configuration
+# Used by Phase 4 for detecting contentious/heated discussions
+
+tokens:
+  # Direct negative terms (lowercase)
+  - wrong
+  - incorrect
+  - nonsense
+  - rejection
+  - unacceptable
+  - flawed
+  - broken
+  - stupid
+  - ridiculous
+  - absurd
+  - terrible
+  - awful
+  - horrible
+  - idiotic
+  - moronic
+  - garbage
+  - trash
+  - useless
+  - worthless
+  - pathetic
+  - laughable
+  - embarrassing
+  - shameful
+  - disgusting
+  - appalling
+  - outrageous
+  - insane
+  - crazy
+  - nuts
+
+  # Strong disagreement terms
+  - oppose
+  - reject
+  - refuse
+  - deny
+  - disagree
+  - object
+  - protest
+  - condemn
+  - criticize
+  - attack
+  - blast
+  - slam
+  - bash
+  - ridicule
+  - mock
+
+phrases:
+  # Multi-word expressions indicating heated disagreement
+  - "not acceptable"
+  - "completely wrong"
+  - "fundamentally wrong"
+  - "totally wrong"
+  - "completely broken"
+  - "fundamentally broken"
+  - "this is ridiculous"
+  - "this is absurd"
+  - "absolutely not"
+  - "no way"
+  - "hell no"
+  - "are you kidding"
+  - "you must be joking"
+  - "what a joke"
+  - "complete nonsense"
+  - "total garbage"
+  - "utter rubbish"
+  - "makes no sense"
+  - "worst idea"
+  - "terrible decision"
+  - "huge mistake"
+  - "epic fail"
+  - "epic failure"

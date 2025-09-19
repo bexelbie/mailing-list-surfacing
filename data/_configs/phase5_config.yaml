@@ -1,0 +1,52 @@
+# Configuration for Phase 5 LLM integration
+
+# Azure OpenAI Configuration
+# Multiple named deployments can be declared under `azure_openai.deployments`.
+# Use `azure_openai.selected_deployment` or the AZURE_DEPLOYMENT env var to pick one.
+azure_openai:
+  deployments:
+    gpt-4o:
+      endpoint: "https://swedencentral.api.cognitive.microsoft.com/"
+      api_key_env: "AZURE_OPENAI_KEY"
+      deployment_name: "gpt-4o"
+      api_version: "2025-01-01-preview"
+
+    gpt-5-chat:
+      # Completions-style chat endpoint (deployment-based)
+      endpoint: "https://swedencentral.api.cognitive.microsoft.com/"
+      api_key_env: "AZURE_OPENAI_KEY"
+      deployment_name: "gpt-5-chat"
+      api_version: "2025-01-01-preview"
+      api_style: "completions"
+
+    o4-mini:
+      # Completions-style chat endpoint (deployment-based)
+      endpoint: "https://swedencentral.api.cognitive.microsoft.com/"
+      api_key_env: "AZURE_OPENAI_KEY"
+      deployment_name: "o4-mini"
+      api_version: "2025-01-01-preview"
+      api_style: "completions"
+  # capability_selector: "gpt-4o"  # optional override
+
+  # Default selected deployment. Can be overridden by:
+  #  1) environment variable AZURE_DEPLOYMENT
+  #  2) a CLI override passed to the tool (e.g., --azure-deployment gpt-4o)
+  selected_deployment: "o4-mini"
+
+# Model parameters
+model_config:
+  temperature: 0.2  # Low temperature for consistent analysis
+  max_tokens: 2000  # Per thread summary
+  top_p: 0.9
+  
+# Pipeline configuration
+pipeline:
+  max_tier_a_threads: 15  # MVP: process top 15 Tier A threads
+  content_preview_length: 200  # Characters for thread preview
+  max_retries: 3  # LLM call retries
+  
+# Output configuration
+output:
+  digest_format: "markdown"
+  include_citations: true
+  include_metadata: true

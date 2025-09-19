@@ -1,0 +1,91 @@
+# Auto-added model capability mappings for Phase 5 LLM client
+# Populate with probe results or vendor docs as needed.
+model_capabilities:
+  gpt-4o:
+    canonical_name: gpt-4o
+    api_style: chat
+    token_param: max_tokens
+    max_response_tokens: 4096
+    context_window: 128000
+    supports_temperature: true
+    temperature_range: [0.0, 2.0]
+    supports_top_p: true
+    supports_n: true
+    supports_logprobs: false
+    supports_streaming: true
+    supports_json_schema: true
+    stop_format: both
+    sample_success_signature: choices[0].message.content
+    error_signatures:
+      - "max_tokens is not supported"
+      - "temperature is not a valid parameter"
+      - "top_p is not recognized"
+  notes: "GPT-4o is a multimodal chat model with high context capacity."
+
+  gpt-5-mini:
+    canonical_name: gpt-5-mini
+    api_style: chat
+    token_param: max_completion_tokens
+    max_response_tokens: 2048
+    context_window: 32768
+    supports_temperature: false
+    temperature_range: null
+    supports_top_p: false
+    supports_n: false
+    supports_logprobs: false
+    supports_streaming: true
+    supports_json_schema: true
+    stop_format: string
+    sample_success_signature: choices[0].message.content
+    error_signatures:
+      - "temperature is not supported"
+      - "top_p is not available"
+      - "n parameter is invalid"
+  notes: "GPT-5-mini is a lightweight chat model optimized for speed and cost."
+
+  o4-mini:
+    canonical_name: o4-mini
+    api_style: chat
+    # Probe showed the service rejects 'max_tokens' and accepts 'max_completion_tokens'
+    token_param: max_completion_tokens
+    max_response_tokens: 8192
+    context_window: 65536
+    # Probe results: do NOT send sampling params by default (probe returned
+    # that small explicit token limits often suppress assistant output). The
+    # service accepts 'max_completion_tokens' but rejects 'max_tokens'. To be
+    # conservative, set supports_temperature to false so callers avoid sending
+    # temperature unless explicitly configured.
+    supports_temperature: false
+    temperature_range: null
+    supports_top_p: false
+    supports_n: false
+    supports_logprobs: false
+    supports_streaming: true
+    supports_json_schema: true
+    stop_format: both
+    sample_success_signature: choices[0].message.content
+    error_signatures:
+      - "max_tokens is not supported"
+      - "Unsupported parameter: 'max_tokens'"
+  notes_o4: "o4-mini observed to require max_completion_tokens instead of max_tokens; small explicit max_completion_tokens values caused empty assistant content in tests, while omitting the token param returned the expected echo. Avoid sending sampling params by default." 
+
+  gpt-5-chat:
+    canonical_name: gpt-5-chat
+    api_style: chat
+    # Probe results: accepts max_completion_tokens; client heuristics set supports_temperature False
+    token_param: max_completion_tokens
+    max_response_tokens: 16384
+    context_window: 131072
+    supports_temperature: false
+    temperature_range: null
+    supports_top_p: true
+    supports_n: false
+    supports_logprobs: false
+    supports_streaming: true
+    supports_json_schema: true
+    stop_format: both
+    sample_success_signature: choices[0].message.content
+    error_signatures:
+      - "max_tokens is not supported"
+      - "Unsupported parameter: 'max_tokens'"
+  notes_gpt5_chat: "gpt-5-chat probe showed it prefers max_completion_tokens; temperature was not reported as supported by client heuristics." 
